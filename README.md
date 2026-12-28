@@ -13,7 +13,7 @@ Build a reproducible delivery dataset, validate it with Python, and load it into
 - `produce`: produce ID, name
 - `deliveries`: delivery ID, supplier ID, buyer ID, produce ID, pickup date, delivery date, harvested kg, delivered kg, spoiled kg
 
-Rules: IDs are unique; quantities are nonnegative; delivered plus spoiled cannot exceed harvested; delivery date cannot precede pickup date. Define loss rate as spoiled kg divided by harvested kg, with zero harvest handled as blank.
+Rules: IDs are unique; harvested kg must be greater than zero; delivered and spoiled kg are nonnegative; delivered plus spoiled cannot exceed harvested; delivery date cannot precede pickup date. Define loss rate as spoiled kg divided by harvested kg. A delivery with zero harvest is rejected, so the rate is always defined for a stored delivery.
 
 ## Power BI report
 
@@ -68,3 +68,7 @@ and spoiled amounts. It is not automatically spoilage. Power BI should connect
 to PostgreSQL and use the delivery view for exploration; the final report will
 use a documented star model. Keep credentials in your local connection settings,
 not in Git.
+
+## License
+
+[MIT](LICENSE)
